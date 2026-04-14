@@ -1,0 +1,52 @@
+﻿@model List<EFCoreMigration.Controllers.EnrollmentViewModel>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enrollment Report</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        table { border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .btn { padding: 10px 20px; background: #007bff;
+               color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h2>📋 Enrollment Report</h2>
+
+    @if (!Model.Any())
+    {
+        <p>
+            No data yet.
+            <a href="/Student/Student" class="btn">➕ Add Sample Data</a>
+        </p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>👤 Student Name</th>
+                    <th>📚 Course</th>
+                    <th>🎓 Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.StudentName</td>
+                        <td>@item.CourseName</td>
+                        <td>@item.Grade</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <br />
+        <a href="/Student" class="btn">🔄 Refresh</a>
+    }
+</body>
+</html>
